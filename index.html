@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANERA — Киберспортивный Трекер Заруб</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06080a;
+  --bg2: #0d1117;
+  --bg3: #161b22;
+  --card: #12161f;
+  --card-hover: #181f2b;
+  --border: rgba(0, 230, 122, 0.15);
+  --border2: rgba(255, 255, 255, 0.08);
+  --green: #00e67a;
+  --green2: #00b85f;
+  --green-dim: rgba(0, 230, 122, 0.08);
+  --red: #ff4757;
+  --red-dim: rgba(255, 71, 87, 0.12);
+  --amber: #ffb300;
+  --amber-dim: rgba(255, 179, 0, 0.12);
+  --blue: #4d9fff;
+  --blue-dim: rgba(77, 159, 255, 0.12);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.12);
+  --text: #f0f4f8;
+  --text2: #94a3b8;
+  --text3: #627284;
+  --glow: 0 0 15px rgba(0, 230, 122, 0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 105px;
+  padding-bottom: 64px;
+}
+
+/* ФИКСИРОВАННЫЙ HEADER */
+.header {
+  background: var(--bg2);
+  border-bottom: 2px solid var(--border);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 65px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.logo-block { display: flex; align-items: center; gap: 12px; }
+.guild-avatar {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background: var(--green-dim);
+  border: 2px solid var(--green);
+  box-shadow: var(--glow);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 16px; color: var(--green);
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.2s;
+}
+.guild-avatar:hover { transform: scale(1.05); }
+.guild-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.logo {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--green);
+  text-shadow: var(--glow);
+  line-height: 1;
+}
+.logo span { color: var(--text2); font-weight: 400; font-size: 11px; letter-spacing: 1px; block; margin-top: 2px; display: block; }
+
+.header-right { display: flex; gap: 6px; align-items: center; }
+
+/* ФИКСИРОВАННЫЕ ВКЛАДКИ */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border2);
+  background: var(--bg2);
+  position: fixed;
+  top: 65px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  height: 40px;
+}
+.tab {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0 14px;
+  height: 100%;
+  cursor: pointer;
+  color: var(--text3);
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+.tab:hover { color: var(--text2); background: rgba(255,255,255,0.02); }
+.tab.active { color: var(--green); border-bottom-color: var(--green); text-shadow: var(--glow); }
+
+/* ГЛАВНЫЙ КОНТЕНТ */
+.main-wrapper { flex: 1; }
+.page { display: none; padding: 12px; max-width: 1200px; margin: 0 auto; }
+.page.active { display: block; }
+
+/* ПОИСК И ФИЛЬТРЫ */
+.search-box {
+  background: var(--card); border: 1px solid var(--border2); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+}
+.search-box input { background: none; border: none; color: var(--text); width: 100%; outline: none; font-size: 13px; }
+.search-box input::placeholder { color: var(--text3); }
+
+/* СВЕРХКОМПАКТНЫЕ ФОРМЫ */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.form-group { display: flex; flex-direction: column; gap: 4px; position: relative; }
+.form-group label { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text2); }
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--bg3); border: 1px solid var(--border2); border-radius: 6px; padding: 8px 10px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 13px; outline: none; transition: border-color 0.15s; width: 100%;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+
+/* ГОРЯЧИЕ КНОПКИ БЫСТРОГО ВВОДА */
+.fast-btns { display: flex; gap: 3px; margin-top: 3px; flex-wrap: wrap; }
+.fast-btn {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border2); color: var(--text2); border-radius: 4px; padding: 2px 5px; font-size: 10px; font-weight: 600; cursor: pointer; transition: all 0.1s;
+}
+.fast-btn:hover { background: var(--green-dim); color: var(--green); border-color: var(--green); }
+
+.section-card { background: var(--card); border: 1px solid var(--border2); border-radius: 10px; padding: 14px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+.section-card-title { font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--green); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+/* КНОПКИ */
+.btn-primary {
+  background: var(--green); color: #000; border: none; border-radius: 8px; padding: 10px 18px; font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; width: 100%; transition: all 0.15s ease; box-shadow: var(--glow);
+}
+.btn-primary:hover { background: var(--green2); }
+
+.btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border2); border-radius: 6px; padding: 5px 10px; font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; cursor: pointer; }
+.btn-danger { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,71,87,0.2); border-radius: 6px; padding: 5px 10px; font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; cursor: pointer; }
+
+.btn-action { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 12px; padding: 2px 6px; border-radius: 4px; }
+.btn-action:hover { color: var(--green); }
+.btn-action.del { display: none; } /* Скрыто по умолчанию для зрителей */
+.btn-action.del:hover { color: var(--red); }
+
+/* МЕТРИКИ */
+.metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.metric-card { background: var(--card); border: 1px solid var(--border2); border-radius: 8px; padding: 10px; text-align: center; }
+.metric-label { font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text3); margin-bottom: 2px; font-weight: 600; }
+.metric-val { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+.metric-val.green { color: var(--green); text-shadow: var(--glow); }
+.metric-val.red { color: var(--red); }
+.metric-val.blue { color: var(--blue); }
+
+/* ПЛОТНЫЕ ТАБЛИЦЫ С ПОДСВЕТКОЙ СТРОК */
+.table-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid var(--border2); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; background: var(--card); }
+th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text2); padding: 8px 10px; border-bottom: 1px solid var(--border2); background: rgba(0,0,0,0.2); }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--green); }
+td { padding: 8px 10px; border-bottom: 1px solid var(--border2); color: var(--text); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+/* Цветовые маркеры левого края для Истории */
+tr.match-win { border-left: 3px solid var(--green); background: linear-gradient(90deg, rgba(0,230,122,0.02) 0%, rgba(0,0,0,0) 100%); }
+tr.match-lose { border-left: 3px solid var(--red); background: linear-gradient(90deg, rgba(255,71,87,0.02) 0%, rgba(0,0,0,0) 100%); }
+tr.match-tp { border-left: 3px solid var(--amber); background: linear-gradient(90deg, rgba(255,179,0,0.02) 0%, rgba(0,0,0,0) 100%); }
+tr.match-draw { border-left: 3px solid var(--blue); background: linear-gradient(90deg, rgba(77,159,255,0.02) 0%, rgba(0,0,0,0) 100%); }
+
+/* БЭДЖИ */
+.badge { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px; text-transform: uppercase; }
+.b-s { background: rgba(0,230,122,0.15); color: var(--green); border: 1px solid var(--green); }
+.b-a { background: rgba(77,159,255,0.15); color: var(--blue); border: 1px solid var(--blue); }
+.b-b { background: rgba(255,179,0,0.15); color: var(--amber); border: 1px solid var(--amber); }
+.b-c { background: rgba(255,71,87,0.15); color: var(--red); border: 1px solid var(--red); }
+.b-win { background: var(--green-dim); color: var(--green); }
+.b-lose { background: var(--red-dim); color: var(--red); }
+.b-tp { background: var(--amber-dim); color: var(--amber); }
+.b-draw { background: var(--blue-dim); color: var(--blue); }
+
+/* ПРОГРЕСС-БАРЫ */
+.bar-row { display: flex; align-items: center; gap: 6px; width: 100%; min-width: 80px; }
+.bar-track { flex: 1; background: var(--bg3); border-radius: 3px; height: 5px; overflow: hidden; }
+.bar-fill { height: 5px; border-radius: 3px; }
+
+/* СКАУТ КАРТОЧКИ */
+.scout-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.scout-card { background: var(--card); border: 1px solid var(--border2); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.scout-name { font-weight: 700; font-size: 14px; }
+.scout-guild { font-size: 11px; color: var(--green); font-family: 'Rajdhani', sans-serif; font-weight: 600; }
+.scout-meta { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.rec-badge { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+.rec-hot { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+.rec-mid { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
+.rec-low { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+
+/* ЛЕНТА НОВОСТЕЙ */
+.news-post { background: var(--card); border: 1px solid var(--border2); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+.news-post-img { width: 100%; max-height: 250px; object-fit: cover; display: block; border-bottom: 1px solid var(--border2); }
+.news-post-body { padding: 12px; }
+.news-post-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.news-post-guild { display: flex; align-items: center; gap: 8px; }
+.news-post-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--green-dim); border: 1px solid var(--green); display: flex; align-items: center; justify-content: center; font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; color: var(--green); overflow: hidden; }
+.news-post-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.news-post-gname { font-size: 12px; font-weight: 600; }
+.news-post-date { font-size: 11px; color: var(--text3); }
+.news-post-title { font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.news-post-text { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.news-del-btn { display: none; } /* Скрыто по умолчанию для зрителей */
+
+/* УПРАВЛЕНИЕ АДМИНА (Скрыто по умолчанию) */
+.admin-only { display: none !important; }
+
+/* СИСТЕМНЫЕ ОКНА */
+.msg { font-size: 12px; padding: 8px 12px; border-radius: 6px; margin-top: 8px; font-weight: 500; display: none; }
+.msg.show { display: block; }
+.msg-ok { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,230,122,0.15); }
+.msg-err { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,71,87,0.15); }
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center; backdrop-filter: blur(3px); }
+.overlay.show { display: flex; }
+.dialog { background: var(--card); border: 1px solid var(--red); border-radius: 12px; padding: 20px; max-width: 320px; width: 90%; text-align: center; }
+.dialog h3 { font-family: 'Rajdhani', sans-serif; font-size: 18px; margin-bottom: 6px; }
+.dialog p { color: var(--text2); font-size: 13px; margin-bottom: 16px; }
+.dialog-btns { display: flex; gap: 10px; }
+.dialog-btns button { flex: 1; padding: 10px; border-radius: 6px; font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; border: none; }
+.dialog-cancel { background: var(--bg3); color: var(--text2); }
+.dialog-confirm { background: var(--red); color: #fff; }
+.empty { text-align: center; color: var(--text3); padding: 24px; font-size: 13px; }
+.tier-item { background: rgba(0,0,0,0.15); border: 1px solid var(--border2); border-radius: 6px; padding: 8px; }
+
+/* ФУТЕР С КАНАЛОМ И КНОПКОЙ АВТОРИЗАЦИИ */
+.stream-footer {
+  position: fixed; 
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(90deg, #090d14 0%, #161b22 50%, #090d14 100%);
+  border-top: 2px solid var(--amber);
+  height: 64px;
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  z-index: 1000; 
+  padding: 0 16px; 
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+}
+.stream-content { display: flex; align-items: center; gap: 12px; }
+.stream-avatar {
+  width: 50px; height: 50px;
+  border-radius: 50%; 
+  background: var(--amber-dim); 
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 15px rgba(255, 179, 0, 0.3);
+  display: flex; align-items: center; justify-content: center; 
+  font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; color: var(--amber); 
+  overflow: hidden; cursor: pointer;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.stream-avatar:hover { transform: scale(1.05); }
+.stream-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.stream-text { font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0.5px; }
+.stream-text strong { color: var(--amber); text-shadow: 0 0 10px rgba(255, 179, 0, 0.3); font-size: 14px; }
+
+/* СЕКРЕТНЫЙ ЗАМОЧК АДМИНА */
+.admin-lock-btn {
+  background: none; border: none; color: var(--text3); font-size: 16px; cursor: pointer; padding: 8px; border-radius: 6px; transition: all 0.2s;
+}
+.admin-lock-btn:hover { color: var(--amber); background: rgba(255,255,255,0.03); }
+.admin-lock-btn.unlocked { color: var(--green); text-shadow: var(--glow); }
+
+/* RESPONSIVE МОБИЛКИ */
+@media (max-width: 768px) {
+  body { padding-top: 105px; }
+  .form-grid, .form-grid3 { grid-template-columns: 1fr; gap: 8px; }
+  .tabs { overflow-x: auto; padding: 0 8px; top: 65px; }
+  .tab { padding: 0 10px; font-size: 12px; white-space: nowrap; }
+  .header { padding: 0 12px; }
+  .page { padding: 8px; }
+  .stream-text { font-size: 11px; }
+  .stream-text strong { font-size: 12px; }
+  .stream-avatar { width: 44px; height: 44px; }
+}
+</style>
+</head>
+<body>
+
+<input type="file" id="guild-avatar-upload" accept="image/*" style="display:none" onchange="uploadLogo('guild')">
+<input type="file" id="stream-avatar-upload" accept="image/*" style="display:none" onchange="uploadLogo('stream')">
+
+<div class="header">
+  <div class="logo-block">
+    <div class="guild-avatar" id="main-guild-logo" onclick="if(isAdmin) document.getElementById('guild-avatar-upload').click()" title="Загрузить логотип гильдии">MN</div>
+    <div class="logo">MANERA <span>SNS TRACKER</span></div>
+  </div>
+  <div class="header-right admin-only" id="admin-header-btns">
+    <button class="btn-secondary" onclick="exportData()" title="Скачать бэкап">Экспорт</button>
+    <button class="btn-secondary" onclick="document.getElementById('import-file').click()" title="Загрузить бэкап">Импорт</button>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(this)">
+    <button class="btn-danger" onclick="showClearDialog()">Сброс</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab admin-only" id="tab-add-btn" onclick="switchTab('add', this)">+ Бой / Новость</button>
+  <button class="tab active" id="tab-default-start" onclick="switchTab('stats', this)">Статистика</button>
+  <button class="tab" onclick="switchTab('scout', this)">Скаутинг</button>
+  <button class="tab" onclick="switchTab('history', this)">История</button>
+  <button class="tab" onclick="switchTab('news', this)">Новости</button>
+</div>
+
+<div class="main-wrapper">
+  <div id="page-add" class="page">
+    <div class="form-grid">
+      <div>
+        <div class="section-card">
+          <div class="section-card-title">Игроки и Этап</div>
+          <div class="form-grid" style="margin-bottom:8px">
+            <div class="form-group">
+              <label>Наш игрок</label>
+              <input type="text" id="our-player" placeholder="Арген">
+            </div>
+            <div class="form-group">
+              <label>Соперник</label>
+              <input type="text" id="enemy-player" placeholder="Вертинг">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Гильдия соперника</label>
+              <input type="text" id="enemy-guild" placeholder="9B SNS">
+            </div>
+            <div class="form-group">
+              <label>Этап</label>
+              <select id="stage">
+                <option value="group">Групповой этап</option>
+                <option value="playoff">Вылетной этап</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-title">Счёт и Дисциплина</div>
+          <div class="form-grid3">
+            <div class="form-group">
+              <label>Счёт (наш)</label>
+              <input type="number" id="score-us" min="0" max="9" placeholder="4">
+              <div class="fast-btns">
+                <span class="fast-btn" onclick="setVal('score-us',0)">0</span>
+                <span class="fast-btn" onclick="setVal('score-us',1)">1</span>
+                <span class="fast-btn" onclick="setVal('score-us',4)">4</span>
+                <span class="fast-btn" onclick="setVal('score-us',7)">7</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Счёт (враг)</label>
+              <input type="number" id="score-them" min="0" max="9" placeholder="1">
+              <div class="fast-btns">
+                <span class="fast-btn" onclick="setVal('score-them',0)">0</span>
+                <span class="fast-btn" onclick="setVal('score-them',1)">1</span>
+                <span class="fast-btn" onclick="setVal('score-them',4)">4</span>
+                <span class="fast-btn" onclick="setVal('score-them',7)">7</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Дисциплина</label>
+              <select id="tp">
+                <option value="none">Нет (Обычный бой)</option>
+                <option value="tp-us">ТП нашему</option>
+                <option value="tp-them">ТП сопернику</option>
+                <option value="walko">Незаход врага</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-card">
+          <div class="section-card-title">Боевые показатели</div>
+          <div class="form-grid3" style="margin-bottom:8px">
+            <div class="form-group">
+              <label>Хэды (наш)</label>
+              <input type="number" id="heads-us" min="0" placeholder="3">
+              <div class="fast-btns">
+                <span class="fast-btn" onclick="modVal('heads-us',1)">+1</span>
+                <span class="fast-btn" onclick="modVal('heads-us',5)">+5</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Тела (наш)</label>
+              <input type="number" id="bodies-us" min="0" placeholder="1">
+            </div>
+            <div class="form-group">
+              <label>Хэды (враг)</label>
+              <input type="number" id="heads-them" min="0" placeholder="1">
+              <div class="fast-btns">
+                <span class="fast-btn" onclick="modVal('heads-them',1)">+1</span>
+                <span class="fast-btn" onclick="modVal('heads-them',5)">+5</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-grid" style="margin-bottom:8px">
+            <div class="form-group">
+              <label>Урон (наш)</label>
+              <input type="number" id="dmg-us" min="0" placeholder="1500">
+              <div class="fast-btns">
+                <span class="fast-btn" onclick="modVal('dmg-us',100)">+100</span>
+                <span class="fast-btn" onclick="modVal('dmg-us',500)">+500</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Урон (враг)</label>
+              <input type="number" id="dmg-them" min="0" placeholder="900">
+              <div class="fast-btns">
+                <span class="fast-btn" onclick="modVal('dmg-them',100)">+100</span>
+                <span class="fast-btn" onclick="modVal('dmg-them',500)">+500</span>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Заметка к бою</label>
+            <input type="text" id="note" placeholder="Камбек с 0:3!">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="addBattle()">Сохранить бой в базу данных</button>
+    <div id="add-msg" class="msg"></div>
+
+    <div style="margin-top:14px">
+      <div class="section-card">
+        <div class="section-card-title">📢 Публикация в ленту новостей</div>
+        <div class="form-grid" style="margin-bottom:8px">
+          <div class="form-group">
+            <label>Заголовок новости</label>
+            <input type="text" id="news-title" placeholder="Грандиозная победа!">
+          </div>
+          <div class="form-group">
+            <label>Категория (Тег)</label>
+            <select id="news-tag">
+              <option value="announce">📣 Анонс</option>
+              <option value="result">🏆 Результат зарубы</option>
+              <option value="roster">👥 Состав</option>
+              <option value="other">📌 Другое</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:8px">
+          <label>Текст новости</label>
+          <textarea id="news-body" rows="2" placeholder="Введите подробности..."></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:10px">
+          <label>Прикрепить изображение</label>
+          <input type="file" id="news-photo" accept="image/*" style="padding: 4px;">
+        </div>
+        <button class="btn-primary" onclick="addNews()" style="background: var(--blue); color: #fff; box-shadow: 0 0 10px rgba(77,159,255,0.15);">Опубликовать новость</button>
+        <div id="news-msg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-stats" class="page active">
+    <div id="stats-content"></div>
+  </div>
+
+  <div id="page-scout" class="page">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="scout-search" placeholder="Поиск кандидатов по нику или гильдии..." oninput="renderScout()">
+    </div>
+    <div id="scout-content"></div>
+  </div>
+
+  <div id="page-history" class="page">
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="history-search" placeholder="Поиск в истории по нику или гильдии..." oninput="renderHistory()">
+    </div>
+    <div id="history-content"></div>
+  </div>
+
+  <div id="page-news" class="page">
+    <div id="news-content"></div>
+  </div>
+</div>
+
+<div class="stream-footer">
+  <div class="stream-content">
+    <div class="stream-avatar" id="footer-stream-logo" onclick="if(isAdmin) document.getElementById('stream-avatar-upload').click()" title="Загрузить логотип канала">M</div>
+    <div class="stream-text">Пройти в гильдию вы можете на стримах Ютуб <strong>Масси фф</strong></div>
+  </div>
+  <button class="admin-lock-btn" id="lock-icon" onclick="toggleAdmin()" title="Режим администратора">🔒</button>
+</div>
+
+<div id="overlay" class="overlay">
+  <div class="dialog">
+    <h3>Сбросить базу данных?</h3>
+    <p>Все сохраненные бои, статистика и опубликованные новости будут стерты.</p>
+    <div class="dialog-btns">
+      <button class="dialog-cancel" onclick="hideClearDialog()">Отмена</button>
+      <button class="dialog-confirm" onclick="confirmClear()">Удалить всё</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = 'manera_tracker_v5_live';
+const NEWS_KEY = 'manera_news_v5_live';
+const LOGO_KEY = 'manera_logos_v5_live';
+const SECRET_PASS = '1234'; // ТВОЙ СЕКРЕТНЫЙ ПАРОЛЬ ДЛЯ ВХОДА В АДМИНКУ
+
+let currentSortColumn = null; 
+let currentSortState = 0; 
+let isAdmin = false; // По умолчанию заходим как Зритель
+
+function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch(e) { return []; } }
+function save(d) { try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch(e) {} }
+function loadNews() { try { return JSON.parse(localStorage.getItem(NEWS_KEY) || '[]'); } catch(e) { return []; } }
+function saveNews(d) { try { localStorage.setItem(NEWS_KEY, JSON.stringify(d)); } catch(e) {} }
+
+// ФУНКЦИЯ ПЕРЕКЛЮЧЕНИЯ АДМИНКИ
+function toggleAdmin() {
+  if (!isAdmin) {
+    const pass = prompt('Введите секретный пароль администратора:');
+    if (pass === SECRET_PASS) {
+      isAdmin = true;
+      alert('Доступ разрешен! Включен режим редактирования.');
+      applyAdminUI();
+    } else if (pass !== null) {
+      alert('Неверный пароль!');
+    }
+  } else {
+    isAdmin = false;
+    alert('Режим админа выключен. Переход в режим зрителя.');
+    applyAdminUI();
+    switchTab('stats', document.getElementById('tab-default-start'));
+  }
+}
+
+function applyAdminUI() {
+  const lock = document.getElementById('lock-icon');
+  if (isAdmin) {
+    lock.textContent = '🔓';
+    lock.classList.add('unlocked');
+    document.querySelectorAll('.admin-only').forEach(el => el.style.setProperty('display', 'flex', 'important'));
+    document.getElementById('tab-add-btn').style.setProperty('display', 'block', 'important');
+    document.querySelectorAll('.btn-action.del').forEach(el => el.style.display = 'inline-block');
+    document.querySelectorAll('.news-del-btn').forEach(el => el.style.display = 'block');
+  } else {
+    lock.textContent = '🔒';
+    lock.classList.remove('unlocked');
+    document.querySelectorAll('.admin-only').forEach(el => el.style.setProperty('display', 'none', 'important'));
+    document.getElementById('tab-add-btn').style.setProperty('display', 'none', 'important');
+    document.querySelectorAll('.btn-action.del').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.news-del-btn').forEach(el => el.style.display = 'none');
+  }
+  // Перерисуем историю и новости, чтобы обновить видимость кнопок удаления
+  if(document.getElementById('page-history').classList.contains('active')) renderHistory();
+  if(document.getElementById('page-news').classList.contains('active')) renderNews();
+}
+
+// Функции быстрого клика по кнопкам цифр
+function setVal(id, val) { document.getElementById(id).value = val; }
+function modVal(id, amount) {
+  let el = document.getElementById(id);
+  let cur = parseInt(el.value) || 0;
+  el.value = cur + amount;
+}
+
+function loadLogos() {
+  try {
+    const logos = JSON.parse(localStorage.getItem(LOGO_KEY) || '{}');
+    if(logos.guild) {
+      document.getElementById('main-guild-logo').innerHTML = `<img src="${logos.guild}">`;
+    }
+    if(logos.stream) {
+      document.getElementById('footer-stream-logo').innerHTML = `<img src="${logos.stream}">`;
+    }
+  } catch(e){}
+}
+
+function uploadLogo(type) {
+  if(!isAdmin) return;
+  const input = document.getElementById(type === 'guild' ? 'guild-avatar-upload' : 'stream-avatar-upload');
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const logos = JSON.parse(localStorage.getItem(LOGO_KEY) || '{}');
+      logos[type] = e.target.result;
+      localStorage.setItem(LOGO_KEY, JSON.stringify(logos));
+      loadLogos();
+    } catch(err) { alert('Файл слишком тяжелый. Выберите картинку поменьше.'); }
+  };
+  reader.readAsDataURL(file);
+}
+
+window.onload = function() {
+  loadLogos();
+  applyAdminUI(); // Принудительно скрываем админку при запуске
+  renderStats();
+};
+
+function switchTab(t, el) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('page-'+t).classList.add('active');
+  if(t==='stats') { currentSortColumn = null; currentSortState = 0; renderStats(); }
+  if(t==='scout') renderScout();
+  if(t==='history') renderHistory();
+  if(t==='news') renderNews();
+}
+
+function g(id) { return document.getElementById(id).value.trim(); }
+function n(id) { return parseInt(document.getElementById(id).value) || 0; }
+
+function addBattle() {
+  if(!isAdmin) return;
+  const ourPlayer = g('our-player');
+  const enemyPlayer = g('enemy-player');
+  if(!ourPlayer || !enemyPlayer) {
+    showMsg('add-msg', 'Ошибка: Никнеймы обязательны!', false);
+    return;
+  }
+  const scoreUs = n('score-us');
+  const scoreThem = n('score-them');
+  const tp = g('tp');
+
+  let result;
+  if(tp === 'walko' || tp === 'tp-them') result = 'win';
+  else if(tp === 'tp-us') result = 'tp';
+  else if(scoreUs > scoreThem) result = 'win';
+  else if(scoreUs < scoreThem) result = 'lose';
+  else result = 'draw';
+
+  const battles = load();
+  battles.push({
+    id: Date.now(),
+    ourPlayer, enemyPlayer,
+    enemyGuild: g('enemy-guild') || 'Без гильдии',
+    stage: g('stage'),
+    scoreUs, scoreThem,
+    headsUs: document.getElementById('heads-us').value !== '' ? n('heads-us') : null,
+    bodiesUs: n('bodies-us'),
+    headsThem: document.getElementById('heads-them').value !== '' ? n('heads-them') : null,
+    dmgUs: document.getElementById('dmg-us').value !== '' ? n('dmg-us') : null,
+    dmgThem: document.getElementById('dmg-them').value !== '' ? n('dmg-them') : null,
+    tp,
+    note: g('note'),
+    result
+  });
+  save(battles);
+
+  ['our-player','enemy-player','enemy-guild','score-us','score-them','heads-us','bodies-us','heads-them','dmg-us','dmg-them','note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('tp').value = 'none';
+  document.getElementById('stage').value = 'group';
+  showMsg('add-msg', 'Бой успешно сохранен в базу!', true);
+}
+
+function showMsg(id, text, ok) {
+  const el = document.getElementById(id);
+  el.className = 'msg show ' + (ok ? 'msg-ok' : 'msg-err');
+  el.textContent = text;
+  setTimeout(() => { el.className = 'msg'; el.textContent = ''; }, 3000);
+}
+
+function getTier(winPct, hpb, fights) {
+  if(fights < 2) return 'B';
+  if(winPct >= 70 && hpb >= 2.5) return 'S';
+  if(winPct >= 50 && hpb >= 2.0) return 'A';
+  if(winPct >= 25 || hpb >= 1.5) return 'B';
+  return 'C';
+}
+
+function tierBadge(t) {
+  const cls = {S:'b-s',A:'b-a',B:'b-b',C:'b-c'}[t] || 'b-b';
+  return `<span class="badge ${cls}">${t}</span>`;
+}
+
+function resultBadge(r) {
+  if(r==='win') return '<span class="badge b-win">Победа</span>';
+  if(r==='lose') return '<span class="badge b-lose">Поражение</span>';
+  if(r==='tp') return '<span class="badge b-tp">ТП</span>';
+  return '<span class="badge b-draw">Ничья</span>';
+}
+
+function barColor(hpb) {
+  if(hpb >= 2.5) return '#00e67a';
+  if(hpb >= 2.0) return '#4d9fff';
+  if(hpb >= 1.5) return '#ffb300';
+  return '#ff4757';
+}
+
+function setSort(column) {
+  if (currentSortColumn === column) {
+    currentSortState = (currentSortState + 1) % 3;
+  } else {
+    currentSortColumn = column;
+    currentSortState = 1;
+  }
+  renderStats();
+}
+
+function renderStats() {
+  const battles = load();
+  const el = document.getElementById('stats-content');
+  if(!battles.length) { el.innerHTML = '<div class="empty">Реестр пуст. Ждём внесения первых боёв админом.</div>'; return; }
+
+  const players = {};
+  let totalWins = 0, totalLoss = 0, totalHeadsUs = 0, totalDmgUs = 0, countedBattles = 0;
+
+  battles.forEach(b => {
+    if(b.result==='win') totalWins++;
+    if(b.result==='lose') totalLoss++;
+    
+    if(b.tp === 'none' || b.tp === '') {
+      totalHeadsUs += b.headsUs || 0;
+      totalDmgUs += b.dmgUs || 0;
+      countedBattles++;
+    }
+
+    if(!players[b.ourPlayer]) {
+      players[b.ourPlayer] = {
+        name: b.ourPlayer, wins:0, losses:0, draws:0, tp:0, heads:0, bodies:0, dmg:0, fights:0, fightsWithHeads:0, fightsWithDmg:0
+      };
+    }
+    
+    const p = players[b.ourPlayer];
+    p.fights++;
+    if(b.result==='win') p.wins++;
+    else if(b.result==='lose') p.losses++;
+    else if(b.result==='draw') p.draws++;
+    if(b.tp === 'tp-us') p.tp++;
+
+    if(b.tp === 'none' || b.tp === '') {
+      if(b.headsUs !== null) { p.heads += b.headsUs; p.fightsWithHeads++; }
+      if(b.dmgUs !== null && b.dmgUs > 0) { p.dmg += b.dmgUs; p.fightsWithDmg++; }
+      p.bodies += b.bodiesUs || 0;
+    }
+  });
+
+  let sorted = Object.values(players).map(p => {
+    const wp = p.fights > 0 ? Math.round((p.wins / p.fights) * 100) : 0;
+    const hpb = p.fightsWithHeads > 0 ? parseFloat((p.heads / p.fightsWithHeads).toFixed(2)) : 0;
+    const avgDmg = p.fightsWithDmg > 0 ? Math.round(p.dmg / p.fightsWithDmg) : 0;
+    const tier = getTier(wp, hpb, p.fights);
+    const defaultScore = wp + (hpb * 10);
+    return { ...p, wp, hpb, avgDmg, tier, defaultScore };
+  });
+
+  if (currentSortState === 0) {
+    sorted.sort((a, b) => b.defaultScore - a.defaultScore);
+  } else {
+    sorted.sort((a, b) => {
+      let valA = a[currentSortColumn];
+      let valB = b[currentSortColumn];
+      return currentSortState === 1 ? valB - valA : valA - valB;
+    });
+  }
+
+  const maxHPB = Math.max(...sorted.map(p => p.hpb), 0.1);
+  const tierGroups = {S:[],A:[],B:[],C:[]};
+  sorted.forEach(p => tierGroups[p.tier].push(p.name));
+
+  const playerRows = sorted.map(p => {
+    const bw = Math.min(100, Math.round((p.hpb / maxHPB) * 100));
+    const bc = barColor(p.hpb);
+    const tpStr = p.tp > 0 ? `<span class="badge b-tp">${p.tp} ТП</span>` : '—';
+    return `<tr>
+      <td><strong>${p.name}</strong></td>
+      <td>${p.fights}</td>
+      <td style="color:${p.wp>=50?'var(--green)':'var(--red)'}; font-weight:600">${p.wp}%</td>
+      <td>${p.heads}</td>
+      <td>
+        <div class="bar-row">
+          <span style="min-width:24px; font-weight:600">${p.hpb}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${bw}%;background:${bc}"></div></div>
+        </div>
+      </td>
+      <td>${p.dmg > 0 ? p.dmg.toLocaleString() : '—'}</td>
+      <td style="font-weight:600;">${p.avgDmg > 0 ? p.avgDmg.toLocaleString() : '—'}</td>
+      <td>${tierBadge(p.tier)}</td>
+      <td>${tpStr}</td>
+    </tr>`;
+  }).join('');
+
+  const tierHTML = ['S','A','B','C'].map(t => {
+    const names = tierGroups[t].join(', ') || '—';
+    return `<div class="tier-item">
+      <div>${tierBadge(t)}</div>
+      <div style="margin-top:4px; font-weight:500; font-size:11px">${names}</div>
+    </div>`;
+  }).join('');
+
+  const getCls = (col) => {
+    if (currentSortColumn !== col) return 'sortable';
+    return 'sortable ' + (currentSortState === 1 ? 'sort-desc' : currentSortState === 2 ? 'sort-asc' : '');
+  };
+
+  el.innerHTML = `
+    <div class="metrics-grid">
+      <div class="metric-card"><div class="metric-label">Заруб</div><div class="metric-val">${battles.length}</div></div>
+      <div class="metric-card"><div class="metric-label">Победы</div><div class="metric-val green">${totalWins}</div></div>
+      <div class="metric-card"><div class="metric-label">Поражения</div><div class="metric-val red">${totalLoss}</div></div>
+      <div class="metric-card"><div class="metric-label">Хэды</div><div class="metric-val blue">${totalHeadsUs}</div></div>
+      <div class="metric-card"><div class="metric-label">Урон</div><div class="metric-val" style="font-size:16px;line-height:24px">${totalDmgUs>0?totalDmgUs.toLocaleString():'—'}</div></div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-title">Боевые Тиры (Tier)</div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:8px">${tierHTML}</div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-title">🎖️ Сводный командный рейтинг игроков</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Игрок</th>
+            <th class="${getCls('fights')}" onclick="setSort('fights')">Боёв</th>
+            <th class="${getCls('wp')}" onclick="setSort('wp')">%П</th>
+            <th class="${getCls('heads')}" onclick="setSort('heads')">Хэды</th>
+            <th class="${getCls('hpb')}" onclick="setSort('hpb')" style="min-width:110px">Хэд/б</th>
+            <th class="${getCls('dmg')}" onclick="setSort('dmg')">Урон</th>
+            <th class="${getCls('avgDmg')}" onclick="setSort('avgDmg')">Ср. урон</th>
+            <th>Тир</th>
+            <th class="${getCls('tp')}" onclick="setSort('tp')">ТП</th>
+          </tr></thead>
+          <tbody>${playerRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderScout() {
+  const battles = load();
+  const el = document.getElementById('scout-content');
+  if(!battles.length) { el.innerHTML = '<div class="empty">Добавьте бои для скаутинга соперников!</div>'; return; }
+
+  const query = document.getElementById('scout-search').value.toLowerCase();
+  const enemies = {};
+
+  battles.forEach(b => {
+    if(!b.enemyPlayer) return;
+    if(query && !b.enemyPlayer.toLowerCase().includes(query) && !b.enemyGuild.toLowerCase().includes(query)) return;
+
+    if(!enemies[b.enemyPlayer]) {
+      enemies[b.enemyPlayer] = {name:b.enemyPlayer, guild:b.enemyGuild, winsVsUs:0, fights:0, heads:0, dmg:0, fightsWithHeads:0, fightsWithDmg:0};
+    }
+    const e = enemies[b.enemyPlayer];
+    e.fights++;
+    if(b.result==='lose') e.winsVsUs++;
+    if(b.enemyGuild && b.enemyGuild !== 'Без гильдии') e.guild = b.enemyGuild;
+
+    if(b.tp === 'none' || b.tp === '') {
+      if(b.headsThem !== null) { e.heads += b.headsThem; e.fightsWithHeads++; }
+      if(b.dmgThem !== null) { e.dmg += b.dmgThem; e.fightsWithDmg++; }
+    }
+  });
+
+  const sorted = Object.values(enemies).sort((a,b) => {
+    const hpbA = a.fightsWithHeads > 0 ? a.heads/a.fightsWithHeads : 0;
+    const hpbB = b.fightsWithHeads > 0 ? b.heads/b.fightsWithHeads : 0;
+    return hpbB - hpbA;
+  });
+
+  if(!sorted.length) { el.innerHTML = '<div class="empty">Ничего не найдено.</div>'; return; }
+
+  el.innerHTML = `<div class="scout-grid">` + sorted.map(e => {
+    const hpb = e.fightsWithHeads > 0 ? (e.heads/e.fightsWithHeads).toFixed(1) : '0.0';
+    const avgDmg = e.fightsWithDmg > 0 ? Math.round(e.dmg/e.fightsWithDmg).toLocaleString() : '—';
+    const wpct = Math.round(e.winsVsUs/e.fights*100);
+    
+    let recClass, recText;
+    if(parseFloat(hpb) >= 2.5) { recClass='rec-hot'; recText='ВЗЯТЬ В ТЕСТ'; }
+    else if(parseFloat(hpb) >= 1.5) { recClass='rec-mid'; recText='ПРИСМОТРЕТЬСЯ'; }
+    else { recClass='rec-low'; recText='СЛАБЫЙ ИГРОК'; }
+
+    return `<div class="scout-card">
+      <div>
+        <div class="scout-name">${e.name} <span class="scout-guild">[${e.guild}]</span></div>
+        <div class="scout-meta">Матчей: ${e.fights} &bull; Хэды: ${hpb}/б &bull; Ср. урон: ${avgDmg} &bull; Побед над нами: ${wpct}%</div>
+      </div>
+      <span class="rec-badge ${recClass}">${recText}</span>
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function renderHistory() {
+  const battles = load();
+  const el = document.getElementById('history-content');
+  if(!battles.length) { el.innerHTML = '<div class="empty">История матчей пока пуста.</div>'; return; }
+
+  const query = document.getElementById('history-search').value.toLowerCase();
+
+  const rows = [...battles].reverse().map(b => {
+    if(query && !b.ourPlayer.toLowerCase().includes(query) && !b.enemyPlayer.toLowerCase().includes(query) && !b.enemyGuild.toLowerCase().includes(query)) return '';
+    const stageLabel = b.stage==='playoff' ? '<span style="color:var(--amber); font-weight:700">ПО</span>' : '<span style="color:var(--text3)">ГР</span>';
+    const tpBadge = b.tp!=='none' && b.tp ? ` <span class="badge b-tp" style="font-size:8px;padding:1px 3px">${b.tp==='tp-us'?'ТП Н':'ТП В'}</span>` : '';
+    
+    let rowClass = 'match-draw';
+    if(b.result === 'win') rowClass = 'match-win';
+    if(b.result === 'lose') rowClass = 'match-lose';
+    if(b.result === 'tp') rowClass = 'match-tp';
+
+    const showDel = isAdmin ? 'inline-block' : 'none';
+
+    return `<tr class="${rowClass}">
+      <td>${stageLabel}</td>
+      <td><strong style="color:var(--green)">${b.ourPlayer}</strong></td>
+      <td>${b.enemyPlayer} <span style="font-size:10px;color:var(--text3)">(${b.enemyGuild})</span></td>
+      <td><span style="font-weight:700">${b.scoreUs}:${b.scoreThem}</span></td>
+      <td>${resultBadge(b.result)}${tpBadge}</td>
+      <td>${b.headsUs !== null ? b.headsUs : '—'} : ${b.headsThem !== null ? b.headsThem : '—'}</td>
+      <td style="color:var(--text2); max-width: 150px; overflow: hidden; text-overflow: ellipsis;">${b.note||'—'}</td>
+      <td>
+        <button class="btn-action" onclick="shareBattle(\`${b.id}\`)">📋 Буфер</button>
+        <button class="btn-action del" style="display:${showDel}" onclick="deleteBattle(${b.id})">✕</button>
+      </td>
+    </tr>`;
+  }).join('');
+
+  if(rows.replace(/\s/g, '') === '') { el.innerHTML = '<div class="empty">Ничего не найдено.</div>'; return; }
+
+  el.innerHTML = `
+    <div class="section-card">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Эт</th><th>Наш</th><th>Соперник (Гильдия)</th><th>Счёт</th><th>Ред</th><th>Хэды</th><th>Заметка</th><th>Действия</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function shareBattle(id) {
+  const battles = load();
+  const b = battles.find(item => item.id == id);
+  if(!b) return;
+  const txt = `⚔️ MANERA SNS ⚔️\n👤 Наш: ${b.ourPlayer}\n👥 Враг: ${b.enemyPlayer} [${b.enemyGuild}]\n🏆 Счёт: ${b.scoreUs}:${b.scoreThem}\n🎯 Хэды: ${b.headsUs||0} &bull; Урон: ${b.dmgUs||0}`;
+  navigator.clipboard.writeText(txt).then(() => { alert('Данные матча скопированы в буфер!'); });
+}
+
+function deleteBattle(id) {
+  if(!isAdmin) return;
+  save(load().filter(b => b.id !== id));
+  renderHistory();
+}
+
+function showClearDialog() { if(isAdmin) document.getElementById('overlay').classList.add('show'); }
+function hideClearDialog() { document.getElementById('overlay').classList.remove('show'); }
+function confirmClear() {
+  if(!isAdmin) return;
+  localStorage.removeItem(STORE_KEY);
+  localStorage.removeItem(NEWS_KEY);
+  localStorage.removeItem(LOGO_KEY);
+  hideClearDialog();
+  location.reload();
+}
+
+function exportData() {
+  if(!isAdmin) return;
+  const data = { battles: load(), news: loadNews(), logos: JSON.parse(localStorage.getItem(LOGO_KEY) || '{}') };
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data));
+  const downloadAnchor = document.createElement('a');
+  downloadAnchor.setAttribute("href", dataStr);
+  downloadAnchor.setAttribute("download", `MANERA_Backup.json`);
+  document.body.appendChild(downloadAnchor);
+  downloadAnchor.click();
+  downloadAnchor.remove();
+}
+
+function importData(input) {
+  if(!isAdmin) return;
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed.battles) save(parsed.battles);
+      if (parsed.news) saveNews(parsed.news);
+      if (parsed.logos) localStorage.setItem(LOGO_KEY, JSON.stringify(parsed.logos));
+      alert('Данные успешно импортированы!');
+      location.reload();
+    } catch (err) { alert('Ошибка чтения файла бэкапа.'); }
+  };
+  reader.readAsText(file);
+}
+
+function addNews() {
+  if(!isAdmin) return;
+  const title = g('news-title');
+  const body = g('news-body');
+  const tag = document.getElementById('news-tag').value;
+  const photoInput = document.getElementById('news-photo');
+  if(!title || !body) { showMsg('news-msg', 'Заполните заголовок и текст!', false); return; }
+  const file = photoInput.files && photoInput.files[0];
+  if(file) {
+    const reader = new FileReader();
+    reader.onload = function(e) { saveAndPublish(title, body, tag, e.target.result); };
+    reader.readAsDataURL(file);
+  } else { saveAndPublish(title, body, tag, null); }
+}
+
+function saveAndPublish(title, body, tag, photoData) {
+  const news = loadNews();
+  const now = new Date();
+  const date = now.toLocaleDateString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+  news.unshift({ id: Date.now(), title, body, tag, photo: photoData, date });
+  saveNews(news);
+  document.getElementById('news-title').value = '';
+  document.getElementById('news-body').value = '';
+  document.getElementById('news-photo').value = '';
+  showMsg('news-msg', 'Новость опубликована!', true);
+}
+
+const TAG_LABELS = { announce:'📣 Анонс', result:'🏆 Результат', roster:'👥 Состав', other:'📌 Другое' };
+
+function renderNews() {
+  const news = loadNews();
+  const el = document.getElementById('news-content');
+  if(!news.length) { el.innerHTML = '<div class="empty">Новостей пока нет.</div>'; return; }
+  const logos = JSON.parse(localStorage.getItem(LOGO_KEY) || '{}');
+  const avatarHTML = logos.guild ? `<img src="${logos.guild}">` : 'MN';
+  const showDel = isAdmin ? 'block' : 'none';
+
+  el.innerHTML = news.map(n => `
+    <div class="news-post">
+      ${n.photo ? `<img class="news-post-img" src="${n.photo}" alt="">` : ''}
+      <div class="news-post-body">
+        <div class="news-post-header">
+          <div class="news-post-guild">
+            <div class="news-post-avatar">${avatarHTML}</div>
+            <div><div class="news-post-gname">MANERA Guild</div><div class="news-post-date">${n.date}</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="badge" style="background:rgba(255,255,255,0.05); color:var(--text2)">${TAG_LABELS[n.tag]||n.tag}</span>
+            <button class="news-del-btn" style="display:${showDel}; background:none; border:none; color:var(--text3); cursor:pointer;" onclick="deleteNews(${n.id})">✕</button>
+          </div>
+        </div>
+        <div class="news-post-title">${n.title}</div>
+        <div class="news-post-text">${n.body}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function deleteNews(id) {
+  if(!isAdmin) return;
+  saveNews(loadNews().filter(n => n.id !== id));
+  renderNews();
+}
+</script>
+</body>
+</html>
